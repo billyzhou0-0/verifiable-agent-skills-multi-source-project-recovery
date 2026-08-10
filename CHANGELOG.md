@@ -2,33 +2,40 @@
 
 All notable changes to this project are documented here, following Keep a Changelog with semver versioning. / 本文件按 Keep a Changelog 规范记录本项目所有重要变更。
 
-## [1.1.1] - 2026-08-11
+> Versions 0.x document the real evolution of this methodology before open-sourcing (verified against internal git history, audit reports, and knowledge-base archives); 1.x documents the open-source release. / 0.x 记录开源前方法论的真实演进史（经内部存档核实）；1.x 记录开源发布。
 
-### Patch Changes / 补丁
+## [0.1.0] - 2026-08-03
 
-- [`f40da19`](https://github.com/billyzhou0-0/verifiable-agent-skills-multi-source-project-recovery/commit/f40da19) Add `CHANGELOG.md` and `CONTRIBUTING.md`; add an **Example usage（使用示例）** section to `SKILL.md` (scenario → steps → expected output). / 添加更新记录与贡献指南；SKILL.md 新增使用示例（场景→步骤→输出）。
+### Pre-release (internal) / 开源前内部版本
 
-## [1.1.0] - 2026-08-11
+- 恢复方法论 V01 诞生——首次红队审计（审计报告 001）与恢复实践后成型：多源证据盘点、需求状态判定（当前/抛弃/暂缓，附原话）。/ 首次审计后恢复方法论 V01 成型。
 
-### Minor Changes / 次要版本：发布打磨（Release polish）
+## [0.2.0] - 2026-08-03
 
-- [`ef58b71`](https://github.com/billyzhou0-0/verifiable-agent-skills-multi-source-project-recovery/commit/ef58b71), [`a16203f`](https://github.com/billyzhou0-0/verifiable-agent-skills-multi-source-project-recovery/commit/a16203f) — README overhaul: / README 改造：
-  - Description rewritten pain-point-first (EN+CN) / 描述痛点驱动（双语）
-  - Topics tags added / 添加 Topics 标签
-  - License + Stars badges / License 和 Stars 徽章
-  - 'Why this exists' pain-point story / '为什么做这个'痛点故事
-  - README fully bilingual (native-level EN + CN, every paragraph and table cell) / README 全面中英双语
+### Pre-release (internal) / 开源前内部版本
+
+- V02 重大升级——审计 002 发现 **0/451 虚假完成声明**（声称 msg_type 字段已加、实际全缺失）：确立消息三分类（用户原话/转发执行结果/附件）、声称落地必验、需求证据引用必须标注消息类型。/ 0/451 事件后 V02 升级。
+
+## [0.3.0] - 2026-08-04
+
+### Pre-release (internal) / 开源前内部版本
+
+- 审计 004 遗留项与接管：隐含决策主动推断原则（可强推断的决策标【推断】附依据，不推回用户）。/ 推断原则确立。
+
+## [0.4.0] - 2026-08-06
+
+### Pre-release (internal) / 开源前内部版本
+
+- 审计 005 母带全面核验：对照 OpenAI 官方导出，时间桶+内容指纹对齐，找回 47 条用户消息 + 119 条 AI 消息 + 43 个原始文档附件；无损合并用追加章节而非打散插入。/ 母带核验补全。
+
+## [0.5.0] - 2026-08-10
+
+### Pre-release (internal) / 开源前内部版本
+
+- 技能化：方法论整理为 multi-source-project-recovery 技能（15:13），含实战陷阱全集（上下文压缩恢复/时区坑/子代理回执不可信）。/ 技能化收尾。
 
 ## [1.0.0] - 2026-08-11
 
 ### Initial open-source release / 初始开源发布
 
-- [`2ab89e4`](https://github.com/billyzhou0-0/verifiable-agent-skills-multi-source-project-recovery/commit/2ab89e4) — Initial release. / 初始发布。
-
-- **8-stage recovery pipeline** — evidence inventory → raw dialogue extraction → artifact inspection → knowledge-base check → multi-source matching → conflict audit → user confirmation → authoritative files (charter, requirements ledger with 4 mandatory lists, task ledger, decision record, handoff package, read-me-first entry). / 8 阶段恢复流程——证据盘点→对话抽取→产物检查→知识库检查→多源匹配→冲突审计→用户确认→权威文件（宪章/需求账本四类清单/任务账本/决策记录/交接包/先读我）。
-- **Message triage / 消息三分类** — user messages classified as direct speech (highest evidence) vs forwarded execution results (proves execution, not intent) vs attachment placeholders; requirement references programmatically verified to point at direct speech. 用户消息分三类：原话（最高证据）/转发的执行结果/附件占位；需求引用程序化验证 0 指向转发。
-- **Programmatic landing verification / 声称落地必验** — any 'implemented/fixed/completed' claim is scanned against actual artifacts before entering a report. Born from the 0/451 fake-completion incident. 任何「已落地」声称写进报告前程序化扫描；源自 0/451 假完成事件。
-- **Real-incident documentation / 真实事件记录** — compaction memory loss recovery (212/245 turns), OpenAI official export as master evidence (restored 47 user + 119 AI messages + 43 attachments), forwarded-result misquotation. 记录上下文压缩丢消息恢复（212/245）、官方导出母带验证（找回 47+119+43）、转发误引等真实事件。
-- **Included script / 附带脚本** — `restore_openai_export_attachments.py` (stdlib, restores .dat attachments to originals). 附件还原脚本（纯标准库）。
-
-> Background / 背景：The methodology was forged in real recovery projects (including a project rebuilt from 14 chat volumes with 451 messages) and evolved through V01→V02 with two independent audit rounds before open-sourcing. / 方法论在真实恢复项目中成型（含 14 卷 451 条消息的项目重建），开源前经 V01→V02 演进与两轮独立审计。
+- 开源发布：README（痛点故事+双语）+ MIT + 独立仓库。/ 开源发布。
