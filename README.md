@@ -4,6 +4,14 @@
 
 When you hand a project to a new AI agent (or come back to it months later), the agent's memory is empty and the chat archive is messy. This skill is a complete recovery methodology: it reconstructs the project's real requirements, tasks, decisions, and status from original dialogues, actual artifacts, git state, and the knowledge base — then produces a self-contained recovery package a new agent can read to be fully briefed.
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![GitHub stars](https://img.shields.io/github/stars/billyzhou0-0/verifiable-agent-skills-multi-source-project-recovery.svg)](https://github.com/billyzhou0-0/verifiable-agent-skills-multi-source-project-recovery/stargazers)
+## Why this exists（为什么做这个）
+
+The trigger was an audit that found **451 records claiming a field was added — none of them actually existed**. The method was described on paper, but nothing had landed. When a project's history lives only in chat archives, the next agent starts blind: it quotes forwarded execution logs as user intent, marks abandoned requirements as current, and reports "done" with nothing to show.
+
+This skill is the fix: rebuild the true state from evidence — chat logs, git, artifacts, knowledge base — and make every claim carry its source. No guessing, no fabrication, and "done" means verifiable evidence exists.
+
 ## What problem it solves
 
 - A new AI takes over a project and **doesn't know what was agreed, what was abandoned, and what is actually done**.
