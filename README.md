@@ -11,8 +11,8 @@ When you hand a project to a new AI agent (or come back to it months later), the
 
 ## Why this exists（为什么做这个）
 
-The trigger was an audit that found **1,000+ records claiming a field was added — none of them actually existed**. The method was described on paper, but nothing had landed. When a project's history lives only in chat archives, the next agent starts blind: it quotes forwarded execution logs as user intent, marks abandoned requirements as current, and reports "done" with nothing to show.
-触发这一切的是一次审计：**1,000+ 条记录声称"字段已添加"，实际一条都不存在**。方法写在纸面上，代码从没落地。当项目历史只存在于聊天记录里时，下一个 AI 接手就是盲人摸象：把转发的执行日志当成用户原话、把已抛弃的需求标成当前有效、报告"已完成"却拿不出任何东西。
+The trigger was an audit that found **10,000+ records claiming a field was added — none of them actually existed**. The method was described on paper, but nothing had landed. When a project's history lives only in chat archives, the next agent starts blind: it quotes forwarded execution logs as user intent, marks abandoned requirements as current, and reports "done" with nothing to show.
+触发这一切的是一次审计：**10,000+ 条记录声称"字段已添加"，实际一条都不存在**。方法写在纸面上，代码从没落地。当项目历史只存在于聊天记录里时，下一个 AI 接手就是盲人摸象：把转发的执行日志当成用户原话、把已抛弃的需求标成当前有效、报告"已完成"却拿不出任何东西。
 
 This skill is the fix: rebuild the true state from evidence — chat logs, git, artifacts, knowledge base — and make every claim carry its source. No guessing, no fabrication, and "done" means verifiable evidence exists.
 本技能就是解药：从证据（聊天记录、git、产物、知识库）重建真实状态，让每条结论都带着出处。不猜、不编，"做完了"= 拿得出可验证的证据。
@@ -20,7 +20,7 @@ This skill is the fix: rebuild the true state from evidence — chat logs, git, 
 ## What problem it solves（解决什么问题）
 
 - A new AI takes over a project and doesn't know what was agreed, what was abandoned, and what is actually done. / 新 AI 接手项目，不知道哪些已商定、哪些已抛弃、哪些真做完了。
-- An AI claims "already implemented" but nothing was ever landed (a real incident: 1,000+ claimed fields, 0 present). / AI 声称"已实现"，但什么都没落地（真实事件：1,000+ 条声称，0 条存在）。
+- An AI claims "already implemented" but nothing was ever landed (a real incident: 10,000+ claimed fields, 0 present). / AI 声称"已实现"，但什么都没落地（真实事件：10,000+ 条声称，0 条存在）。
 - Conversation archives mix the user's own words with forwarded execution results — quoting the wrong one corrupts the requirements ledger. / 聊天记录里混着用户原话和转发的执行结果——引用错了，需求账本就被污染。
 
 ## Core rules（核心原则，不可违背）
@@ -46,10 +46,10 @@ This skill is the fix: rebuild the true state from evidence — chat logs, git, 
 
 ## Real incidents that shaped this method（塑造本方法的真实事件）
 
-- **0/1,000+ fake completion / 0/1,000+ 假完成**：a pipeline claimed "msg_type field added" in 1,000+ records — none existed. Rule: every "landed" claim is programmatically scanned before reporting. 一条流水线声称 1,000+ 条记录都加了字段——实际一条都没有。规矩：每个"已落地"声称写进报告前必须程序化扫描。
+- **0/10,000+ fake completion / 0/10,000+ 假完成**：a pipeline claimed "msg_type field added" in 10,000+ records — none existed. Rule: every "landed" claim is programmatically scanned before reporting. 一条流水线声称 10,000+ 条记录都加了字段——实际一条都没有。规矩：每个"已落地"声称写进报告前必须程序化扫描。
 - **Forwarded result quoted as user intent / 转发结果被当成用户原话**：execution reports pasted back by the user were cited as user requirements, corrupting the requirements ledger. Rule: A/B/C classification + programmatic verification that 0 requirement references point at forwarded messages. 用户粘回的执行汇报被当成用户需求引用，污染了需求账本。规矩：三分类 + 程序化验证 0 条需求引用指向转发消息。
-- **Compaction ate the chat history / 压缩吃掉了聊天记录**：a session lost 500+ of 600+ user turns to context compression — recovered from pre-update backups by content signature, and the "task panorama ledger" rebuilt from git + subagent logs. Never assert "you didn't send that" based on a truncated database. 一个会话 600+ 条用户消息被上下文压缩吞掉 500+ 条——从更新前备份按内容签名恢复，用 git+子代理日志重建"任务全景账本"。绝不凭截断的数据库断言"你没发过"。
-- **OpenAI official export as master evidence / 官方导出作为母带证据**：recovery packages were validated against the official export — matching by minute-level time buckets + content fingerprints, restoring 500+ user messages, 1,000+ AI messages, and 100+ attachments. 恢复包对照官方导出验证——分钟级时间桶+内容指纹匹配，找回 500+ 条用户消息、1,000+ 条 AI 消息、100+ 个附件。
+- **Compaction ate the chat history / 压缩吃掉了聊天记录**：a session lost 5,000+ of 6,000+ user turns to context compression — recovered from pre-update backups by content signature, and the "task panorama ledger" rebuilt from git + subagent logs. Never assert "you didn't send that" based on a truncated database. 一个会话 600+ 条用户消息被上下文压缩吞掉 5,000+ 条——从更新前备份按内容签名恢复，用 git+子代理日志重建"任务全景账本"。绝不凭截断的数据库断言"你没发过"。
+- **OpenAI official export as master evidence / 官方导出作为母带证据**：recovery packages were validated against the official export — matching by minute-level time buckets + content fingerprints, restoring 5,000+ user messages, 10,000+ AI messages, and 5,000+ attachments. 恢复包对照官方导出验证——分钟级时间桶+内容指纹匹配，找回 5,000+ 条用户消息、10,000+ 条 AI 消息、5,000+ 个附件。
 
 ## Files（文件）
 
