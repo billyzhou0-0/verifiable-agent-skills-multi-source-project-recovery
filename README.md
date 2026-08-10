@@ -27,7 +27,7 @@ This skill is the fix: rebuild the true state from evidence — chat logs, git, 
 
 1. **Never complete from model memory** — information absent from the source archives is marked "not found / cannot judge". / **不用模型记忆补全**——原始档案里没有的信息标"未找到/无法判断"。
 2. **Every conclusion must carry its source** — conversation volume/turn, file path, git commit, hash. / **每条结论必须标注来源**——对话卷/回合、文件路径、git 提交、哈希。
-3. **Message triage** — user messages are classified into A) direct user speech (highest evidence), B) forwarded execution results (proves execution, not intent), C) attachment placeholders. Mixing B into A is the most expensive mistake in this work. / **消息三分类**——用户消息分三类：A 用户原话（最高证据）、B 转发的执行结果（只证明执行，不代表意图）、C 附件占位。把 B 当 A 是这行最贵的错误。
+3. **Message classification** — user messages are classified into A) direct user speech (highest evidence), B) forwarded execution results (proves execution, not intent), C) attachment placeholders. Mixing B into A is the most expensive mistake in this work. / **消息三分类**——用户消息分三类：A 用户原话（最高证据）、B 转发的执行结果（只证明执行，不代表意图）、C 附件占位。把 B 当 A 是这行最贵的错误。
 4. **Requirement status judged from the LATEST dialogue evidence** — current / abandoned (with the user's exact words) / deferred (with words + resume conditions). User silence ≠ acceptance. / **需求状态以最新对话证据判定**——当前有效 / 彻底抛弃（附用户原话）/ 暂缓（附原话+恢复条件）。用户沉默 ≠ 接受。
 5. **"Landing" must be programmatically verified** — any claim of "implemented / fixed / completed" is scanned against the actual artifacts before it enters a report. / **"落地"必须程序化验证**——任何"已实现/已修复/已完成"的声称，写进报告前都要对照实际产物扫描。
 6. **Infer what can be strongly inferred** — decisions clearly implied by context are inferred and labeled 【inferred】with evidence, not punted back to the user. / **可强推断的决策主动推断**——上下文明确隐含的决策，标注【推断】附证据，不推回给用户。

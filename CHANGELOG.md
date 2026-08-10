@@ -2,7 +2,7 @@
 
 ## Open-source release / 开源发布
 
-- Rebuild a project's true state from scattered evidence — message triage, evidence-sourced conclusions, programmatic landing verification. / 从零散证据重建项目真实状态：消息三分类、结论带出处、落地程序化验证。
+- Rebuild a project's true state from scattered evidence — message classification, evidence-sourced conclusions, programmatic landing verification. / 从零散证据重建项目真实状态：消息三分类、结论带出处、落地程序化验证。
 
 ## Initial version / 最初版本
 
